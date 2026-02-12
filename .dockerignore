@@ -1,0 +1,27 @@
+# Node modules (will be installed in Docker)
+node_modules
+
+# Git
+.git
+.gitignore
+
+# Environment files (use cloud env vars)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+
+# Optional: exclude test files if you want smaller image
+# test-*.js
+# test-*.html
+# *.test.js
+# *.spec.js

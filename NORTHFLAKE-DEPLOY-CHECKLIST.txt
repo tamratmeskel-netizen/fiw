@@ -1,0 +1,157 @@
+═══════════════════════════════════════════════════════════
+  NORTHFLAKE CLOUD DEPLOYMENT - QUICK CHECKLIST
+═══════════════════════════════════════════════════════════
+
+✅ FIXED ISSUES:
+  [x] Added 'proxy' folder to Dockerfile
+  [x] Updated .dockerignore to include all required files
+  [x] Dockerfile now copies all necessary folders
+
+═══════════════════════════════════════════════════════════
+
+📋 DEPLOYMENT CONFIGURATION:
+
+1. PORT SETTINGS:
+   Port: 8787
+   Protocol: HTTP (or HTTP/2)
+
+2. ENVIRONMENT VARIABLES (Add these in Northflake):
+
+   Variable 1:
+   Key: TMDB_API_KEY
+   Value: 8baba8ab6b8bbe247645bcae7df63d0d
+
+   Variable 2:
+   Key: API_PORT
+   Value: 8787
+
+   Variable 3:
+   Key: BIND_HOST
+   Value: 0.0.0.0
+
+   Variable 4:
+   Key: NODE_ENV
+   Value: production
+
+   Optional (for better performance):
+   Key: enableShowboxProvider
+   Value: false
+
+   Optional (for better performance):
+   Key: enableUhdmoviesProvider
+   Value: false
+
+3. START COMMAND:
+   node apiServer.js
+
+4. HEALTH CHECK:
+   Path: /api/health
+   Method: GET
+
+═══════════════════════════════════════════════════════════
+
+🚀 DEPLOYMENT STEPS:
+
+1. Push code to GitHub (if not already done)
+2. Connect Northflake to your repository
+3. Add environment variables (see above)
+4. Set port to 8787, protocol to HTTP
+5. Click Deploy
+6. Wait for build to complete
+7. Test health endpoint: https://your-app.northflake.app/api/health
+
+═══════════════════════════════════════════════════════════
+
+✅ VERIFICATION AFTER DEPLOYMENT:
+
+Test these URLs (replace with your actual domain):
+
+1. Health Check:
+   https://your-app.northflake.app/api/health
+
+2. Test Movie Streams:
+   https://your-app.northflake.app/api/streams/movie/550
+
+3. Web UI:
+   https://your-app.northflake.app/test-player-optimized.html
+
+4. Providers List:
+   https://your-app.northflake.app/api/providers
+
+═══════════════════════════════════════════════════════════
+
+🔍 WHAT TO LOOK FOR IN LOGS:
+
+✅ Good signs:
+   - "TMDB Embed REST API listening on http://0.0.0.0:8787"
+   - "[registry] vixsrc provider enabled"
+   - "[registry] vidzee provider enabled"
+   - No error messages
+
+❌ Bad signs:
+   - "EADDRINUSE" (port already in use)
+   - "Cannot find module" (missing dependencies)
+   - "TMDB API key missing" (env var not set)
+
+═══════════════════════════════════════════════════════════
+
+📁 FILES THAT MUST BE IN YOUR REPOSITORY:
+
+✅ Required folders:
+   - providers/
+   - proxy/
+   - public/
+   - utils/
+
+✅ Required files:
+   - apiServer.js
+   - package.json
+   - package-lock.json
+   - Dockerfile
+   - .dockerignore
+
+❌ Should NOT be in repository:
+   - node_modules/
+   - .env
+   - *.bat files
+   - test-*.js, test-*.html
+
+═══════════════════════════════════════════════════════════
+
+💡 TROUBLESHOOTING:
+
+Problem: Build fails with "not found" error
+Solution: Make sure all folders (providers, proxy, public, utils) 
+          are committed to your repository
+
+Problem: "Cannot find module" at runtime
+Solution: Check that npm install ran successfully in build logs
+
+Problem: Port binding error
+Solution: Ensure BIND_HOST=0.0.0.0 (not localhost)
+
+Problem: No streams returned
+Solution: Verify TMDB_API_KEY is set correctly in env vars
+
+═══════════════════════════════════════════════════════════
+
+🎯 QUICK TEST AFTER DEPLOYMENT:
+
+curl https://your-app.northflake.app/api/health
+
+Expected response:
+{
+  "ok": true,
+  "service": "tmdb-embed-api",
+  "time": "2026-02-12T..."
+}
+
+If you see this, your API is working! 🎉
+
+═══════════════════════════════════════════════════════════
+
+📞 NEED HELP?
+
+See detailed guide: DEPLOY-TO-CLOUD.md
+
+═══════════════════════════════════════════════════════════
